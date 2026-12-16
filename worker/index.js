@@ -134,6 +134,7 @@ function songRewriter(song) {
       element(el) {
         el.setAttribute('data-src', song.audio_url)
         el.setAttribute('data-duration', String(song.duration_seconds || 0))
+        if (song.id != null) el.setAttribute('data-song-id', String(song.id))
       },
     } : remove())
     .on('[data-bind="preview-note"]', song.audio_url ? {} : remove())
