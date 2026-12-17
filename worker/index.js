@@ -7,7 +7,8 @@ const SITE = 'https://hachimi.world'
 const WEB_APP = 'https://app.hachimi.world'
 // The server uploads sitemaps here daily (hachimi-world-server src/service/sitemap.rs), under a
 // secret directory that only the server config and Search Console know.
-const SITEMAP_STORAGE = 'https://storage.hachimi.world/sitemap'
+const STORAGE = 'https://storage.hachimi.world'
+const SITEMAP_STORAGE = `${STORAGE}/sitemap`
 const SITEMAP_PATH = /^\/sitemap\/[A-Za-z0-9_-]{16,}\/[a-z0-9-]+\.xml$/
 const DEFAULT_IMAGE = `${SITE}/static/og-image.jpg`
 const ID_PATTERN = /^JM-[A-Z0-9]+-\d+$/
@@ -106,21 +107,22 @@ function songRewriter(song) {
   const canonical = `${SITE}/song/${song.display_id.toLowerCase()}`
   const title = [song.title, song.uploader_name, '基米天堂'].filter(Boolean).join(' · ')
   const description = describe(song)
-  const image = song.cover_url || DEFAULT_IMAGE
+  const coverImage = song.cover_url || DEFAULT_IMAGE
+  const ogImage = shareImageUrl(coverImage)
   const lyrics = parseLyrics(song.lyrics)
 
   return new HTMLRewriter()
     .on('title', text(title))
     .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', attr('content', description))
     .on('meta[property="og:title"], meta[name="twitter:title"]', attr('content', title))
-    .on('meta[property="og:image"], meta[name="twitter:image"]', attr('content', image))
+    .on('meta[property="og:image"], meta[name="twitter:image"]', attr('content', ogImage))
     .on('meta[property="og:url"]', attr('content', canonical))
     .on('link[rel="canonical"]', attr('href', canonical))
     .on('[data-bind="jsonld"]', html(JSON.stringify(jsonLd(song, canonical, description)).replace(/</g, '\\u003c')))
-    .on('[data-bind="backdrop"]', attr('src', image))
+    .on('[data-bind="backdrop"]', attr('src', coverImage))
     .on('[data-bind="cover"]', {
       element(el) {
-        el.setAttribute('src', image)
+        el.setAttribute('src', coverImage)
         el.setAttribute('alt', `${song.title} 封面`)
       },
     })
@@ -250,7 +252,7 @@ function jsonLd(song, canonical, description) {
     name: song.title,
     alternateName: song.subtitle || undefined,
     description,
-    image: song.cover_url || undefined,
+    image: song.cover_url ? shareImageUrl(song.cover_url) : undefined,
     duration: song.duration_seconds ? `PT${minutes}M${seconds}S` : undefined,
     datePublished: song.release_time || undefined,
     genre: song.tags?.length ? song.tags.map(t => t.name) : undefined,
@@ -262,6 +264,25 @@ function jsonLd(song, canonical, description) {
 }
 
 /* ---------- helpers ---------- */
+
+// Derived baseline JPEGs ({key}.jpg) live alongside primary R2 .webp covers for IM/social crawlers.
+function shareImageUrl(coverUrl) {
+  if (typeof coverUrl !== 'string' || !coverUrl || /[?#]/.test(coverUrl)) return coverUrl
+  try {
+    const parsed = new URL(coverUrl)
+    if (
+      parsed.origin === STORAGE &&
+      !parsed.username &&
+      !parsed.password &&
+      /\.webp$/i.test(parsed.pathname)
+    ) {
+      return `${coverUrl}.jpg`
+    }
+  } catch {
+    return coverUrl
+  }
+  return coverUrl
+}
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const fmtDuration = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`
