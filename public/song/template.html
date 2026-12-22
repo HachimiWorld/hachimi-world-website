@@ -19,7 +19,7 @@
   </script>
 
   <meta name="description" content="在基米天堂收听哈基米音乐。">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://hachimi.world/">
 
   <meta property="og:site_name" content="基米天堂">
@@ -28,6 +28,8 @@
   <meta property="og:description" content="在基米天堂收听哈基米音乐。">
   <meta property="og:url" content="https://hachimi.world/">
   <meta property="og:image" content="https://hachimi.world/static/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="基米天堂 · 歌曲">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="基米天堂 · 歌曲">
@@ -62,10 +64,15 @@
 </header>
 
 <main class="song">
-  <div class="song-backdrop" aria-hidden="true" data-show="ok"><img data-bind="backdrop" alt=""></div>
+  <div class="song-backdrop" aria-hidden="true" data-show="ok" data-bind="backdrop"></div>
 
   <section class="wrap song-hero" data-show="ok">
-    <div class="song-cover"><img data-bind="cover" alt="" width="600" height="600"></div>
+    <div class="song-cover">
+      <picture>
+        <source data-bind="cover-webp" type="image/webp">
+        <img data-bind="cover" alt="" width="600" height="600">
+      </picture>
+    </div>
     <div class="song-meta">
       <span class="label" data-bind="jmid">JM</span>
       <h1 class="song-title" data-bind="title">歌曲</h1>
