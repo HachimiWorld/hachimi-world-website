@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>在 iPhone 上安装 - 基米天堂</title>
+  <title>在 iPhone 与 iPad 上安装 - 基米天堂</title>
 
   <script>
     (function () {
@@ -14,13 +14,13 @@
     })()
   </script>
 
-  <meta name="description" content="基米天堂 iOS 安装包未经签名，需用自己的 Apple ID 签名后安装。本页说明使用 Sideloadly 安装的步骤、有效期与常见问题。">
+  <meta name="description" content="通过 AltStore、SideStore 官方订阅源或 Sideloadly 在 iPhone 与 iPad 上安装并更新基米天堂客户端。">
   <link rel="canonical" href="https://hachimi.world/ios/">
   <link rel="alternate" href="https://hachimi.world/ios/" hreflang="zh-CN">
   <link rel="alternate" href="https://hachimi.world/en/ios/" hreflang="en">
   <meta property="og:site_name" content="基米天堂">
-  <meta property="og:title" content="在 iPhone 上安装 - 基米天堂">
-  <meta property="og:description" content="用自己的 Apple ID 签名并安装基米天堂 iOS 客户端。">
+  <meta property="og:title" content="在 iPhone 与 iPad 上安装 - 基米天堂">
+  <meta property="og:description" content="添加基米天堂官方 AltSource 订阅源，使用 AltStore、SideStore、TrollApps 或 Feather 一键安装与更新。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://hachimi.world/ios/">
   <meta property="og:image" content="https://hachimi.world/static/og-image.jpg">
@@ -55,80 +55,162 @@
 
 <main class="wrap guide">
   <a class="back" href="/#download"><i class="fas fa-arrow-left"></i> 下载</a>
-  <h1>在 iPhone 上安装</h1>
-  <p class="lead">iOS 安装包（IPA）未经签名，需要用自己的 Apple ID 签名后才能安装。以下以 Sideloadly 为例，第一次安装约需十分钟。</p>
+  <h1>在 iPhone 与 iPad 上安装</h1>
+  <p class="lead">基米天堂 iOS 安装包（IPA）未经 App Store 上架签名，可通过官方订阅源在 AltStore、SideStore、TrollApps 或 Feather 中安装与自动检测更新，也可以使用 Sideloadly 手动签名安装。</p>
+
   <div class="cta">
-    <a class="btn btn-accent" id="ipa-dl" href="/#download"><i class="fas fa-download"></i><span>下载 IPA</span></a>
-    <a class="btn btn-ghost" href="https://app.hachimi.world">打开网页版 <i class="fas fa-arrow-right"></i></a>
+    <a class="btn btn-accent" href="altstore://source?url=https%3A%2F%2Fstorage.hachimi.world%2Fdistribution%2Fios%2Faltstore%2Fsource.json"><i class="fas fa-plus"></i><span>添加到 AltStore</span></a>
+    <a class="btn btn-ghost" href="sidestore://source?url=https%3A%2F%2Fstorage.hachimi.world%2Fdistribution%2Fios%2Faltstore%2Fsource.json"><i class="fas fa-plus"></i><span>添加到 SideStore</span></a>
   </div>
-  <p class="cta-note">网页版无需安装，可在 iPhone 的 Safari 中直接使用。</p>
+  <div class="cta-sub">
+    <a class="cta-link" id="ipa-dl" href="/#download"><i class="fas fa-download"></i><span>下载 IPA</span></a>
+    <span aria-hidden="true">·</span>
+    <a class="cta-link" href="https://app.hachimi.world">打开 Safari 网页版（无需安装）<i class="fas fa-arrow-right"></i></a>
+  </div>
+
+  <div class="source-box">
+    <div class="source-box-head">
+      <b>官方订阅源地址（AltSource JSON）</b>
+      <span class="source-box-meta">兼容 AltStore / SideStore / TrollApps / Feather / LiveContainer / ESign</span>
+    </div>
+    <div class="source-url">
+      <code>https://storage.hachimi.world/distribution/ios/altstore/source.json</code>
+      <button type="button" data-copy="https://storage.hachimi.world/distribution/ios/altstore/source.json">复制</button>
+    </div>
+  </div>
 
   <section>
     <span class="label">01</span>
-    <h2>准备</h2>
-    <ul class="plain">
-      <li>一台 Windows 或 Mac 电脑，以及连接 iPhone 的数据线。</li>
-      <li>一个 Apple ID，免费账号即可。如有顾虑，可使用单独注册的账号。</li>
-      <li>基米天堂 IPA 安装包，可从本页上方下载。</li>
-    </ul>
+    <h2>选择安装方式</h2>
+    <div class="method-grid">
+      <div class="method-card">
+        <div class="method-card-head">
+          <b>AltStore Classic</b>
+          <span class="method-badge">国区推荐</span>
+        </div>
+        <p>无需外区 Apple ID，也无需安装 VPN 应用。安装后与电脑处于同一 Wi-Fi 且运行 AltServer 时，即可无线续签与更新。</p>
+        <div class="method-meta">免费 Apple ID · 7 天有效期 · 需同 Wi-Fi 电脑</div>
+      </div>
+      <div class="method-card">
+        <div class="method-card-head">
+          <b>SideStore</b>
+          <span class="method-badge is-muted">脱离电脑</span>
+        </div>
+        <p>首次用电脑配对后即可在设备上独立续签与更新，但需配合本地回环通道使用。详见下方说明。</p>
+        <div class="method-meta">免费 Apple ID · 7 天有效期 · 需本地回环通道</div>
+      </div>
+      <div class="method-card">
+        <div class="method-card-head">
+          <b>TrollApps / Feather / ESign</b>
+          <span class="method-badge is-muted">巨魔或证书</span>
+        </div>
+        <p>已安装 TrollStore 或持有付费开发者证书（P12）的设备，复制上方订阅源地址直接导入即可，无需每 7 天续签。</p>
+        <div class="method-meta">永久或 1 年有效 · 无 3 个应用上限</div>
+      </div>
+      <div class="method-card">
+        <div class="method-card-head">
+          <b>Sideloadly</b>
+          <span class="method-badge is-muted">手动签名</span>
+        </div>
+        <p>无需在设备上安装商店应用或常驻后台服务，适合只偶尔连接电脑手动安装 IPA 的情形。</p>
+        <div class="method-meta">免费 Apple ID · 7 天有效期 · 手动导入 IPA</div>
+      </div>
+    </div>
   </section>
 
   <section>
     <span class="label">02</span>
-    <h2>使用 Sideloadly 安装</h2>
+    <h2>使用 AltStore Classic 安装（订阅源）</h2>
+    <p>适合仅持有中国区 Apple ID、且日常有常用 Mac 或 Windows 电脑的用户。</p>
     <ol class="steps">
       <li>
-        <b>安装 Sideloadly</b>
-        <p>从 <a class="ext" href="https://sideloadly.io" target="_blank" rel="noopener">sideloadly.io</a> 下载并安装。Windows 还需要安装 Apple 官网提供的 iTunes 与 iCloud，Microsoft Store 中的版本不可用。</p>
+        <b>在电脑安装 AltServer</b>
+        <p>从 <a class="ext" href="https://altstore.io" target="_blank" rel="noopener">altstore.io</a> 下载并启动 AltServer。Windows 用户还需安装 Apple 官网提供的 iTunes 与 iCloud（Microsoft Store 版本不可用）。</p>
       </li>
       <li>
-        <b>连接 iPhone</b>
-        <p>用数据线连接电脑并解锁 iPhone，在弹出的提示中选择“信任”。</p>
+        <b>连接设备并安装 AltStore</b>
+        <p>用数据线连接 iPhone 或 iPad 并点选「信任」。macOS 点击菜单栏右上角菱形图标，Windows 点击任务栏托盘图标，选择「Install AltStore」与目标设备，输入 Apple ID、密码与双重认证验证码完成安装。</p>
       </li>
       <li>
-        <b>签名并安装</b>
-        <p>将 IPA 拖入 Sideloadly 窗口，在 Apple ID 一栏填写账号，点击 <kbd>Start</kbd>，按提示输入密码与双重认证验证码。完成后，应用会出现在主屏幕上。</p>
+        <b>信任开发者并开启开发者模式</b>
+        <p>打开「设置 → 通用 → VPN 与设备管理」，选择你的 Apple ID 并点击「信任」。iOS 16 及以上还需在「设置 → 隐私与安全性 → 开发者模式」中开启，按提示重启并再次确认。</p>
       </li>
       <li>
-        <b>信任开发者</b>
-        <p>在 iPhone 上打开“设置 → 通用 → VPN 与设备管理”，选择自己的 Apple ID，点击“信任”。</p>
-      </li>
-      <li>
-        <b>开启开发者模式</b>
-        <p>iOS 16 及以上需要此步骤。打开“设置 → 隐私与安全性 → 开发者模式”，开启后按提示重启，重启后再确认一次。</p>
+        <b>添加订阅源并安装基米天堂</b>
+        <p>在设备 Safari 中打开本页，点击上方「添加到 AltStore」，或在 AltStore 的 Sources 页点击「+」粘贴上方订阅源地址。进入基米天堂卡片点击「FREE」即可安装，后续新版本会自动出现在 My Apps 更新列表中。</p>
       </li>
     </ol>
   </section>
 
   <section>
     <span class="label">03</span>
-    <h2>有效期与更新</h2>
-    <ul class="plain">
-      <li>免费 Apple ID 签名的应用有效期为 7 天，到期后无法打开。用同一 Apple ID 重新执行第 3 步即可。</li>
-      <li>免费 Apple ID 同一时间最多保留 3 个自签名应用。</li>
-      <li>付费开发者账号签名的应用有效期为 1 年。</li>
-      <li>新版本发布后，下载新的 IPA，同样按第 3 步安装。</li>
-    </ul>
+    <h2>使用 SideStore 安装（脱离电脑续签）</h2>
+    <p>SideStore 在首次配置完成后无需连接电脑，但在安装与续签时仍需保持连接 Wi-Fi 及本地回环通道。</p>
+    <div class="notice">
+      <b>关于本地回环通道的重要说明：</b>此前常用的 <b>LocalDevVPN</b> 与 <b>StosVPN</b> 均已从 App Store 下架（LocalDevVPN 于 2026 年 12 月下架）。若你拥有非中国区 Apple ID，可在 App Store 切换账号（仅切换 App Store，不要退出系统 iCloud）下载官方 <b>WireGuard</b>，再按 <a class="ext" href="https://docs.sidestore.io" target="_blank" rel="noopener">SideStore 官方文档</a> 导入配置并启用 EMProxy；若已安装 Shadowrocket，也可通过在「包含路由」中添加 <code>10.7.0.1/32</code> 作为本地回环通道。无上述条件时，建议使用上一节的 AltStore Classic。
+    </div>
+    <ol class="steps">
+      <li>
+        <b>使用 iloader 安装 SideStore</b>
+        <p>在电脑下载官方 <a class="ext" href="https://github.com/nab138/iloader/releases/latest" target="_blank" rel="noopener">iloader</a>，连接设备并登录后选择安装 SideStore。</p>
+      </li>
+      <li>
+        <b>授权并配置回环通道</b>
+        <p>按第 2 节第 3 步信任开发者并开启开发者模式，连接 WireGuard 或其他本地回环通道，打开 SideStore 登录同一 Apple ID 并刷新一次以完成初始化。</p>
+      </li>
+      <li>
+        <b>添加基米天堂订阅源</b>
+        <p>点击本页上方「添加到 SideStore」，或在 SideStore 的 Sources 页粘贴订阅源地址，进入 Browse 页点击「FREE」安装。</p>
+      </li>
+    </ol>
   </section>
 
   <section>
     <span class="label">04</span>
-    <h2>其他签名工具</h2>
-    <p><a class="ext" href="https://altstore.io" target="_blank" rel="noopener">AltStore</a> 与 <a class="ext" href="https://sidestore.io" target="_blank" rel="noopener">SideStore</a> 同样可以安装 IPA，并能在手机上续签，省去每次连接电脑。安装方式见各自官网，装好后导入基米天堂的 IPA 即可。</p>
+    <h2>使用 Sideloadly 手动安装 IPA</h2>
+    <ol class="steps">
+      <li>
+        <b>安装 Sideloadly</b>
+        <p>从 <a class="ext" href="https://sideloadly.io" target="_blank" rel="noopener">sideloadly.io</a> 下载并安装。Windows 需同时安装 Apple 官网版 iTunes 与 iCloud。</p>
+      </li>
+      <li>
+        <b>签名并安装</b>
+        <p>连接设备并点选「信任」，将上方下载的 IPA 拖入 Sideloadly，填写 Apple ID 后点击 <kbd>Start</kbd>，按提示完成验证。</p>
+      </li>
+      <li>
+        <b>信任开发者并开启开发者模式</b>
+        <p>完成「设置 → 通用 → VPN 与设备管理」中的信任操作；iOS 16 及以上同步开启「开发者模式」并重启确认。</p>
+      </li>
+    </ol>
   </section>
 
   <section>
     <span class="label">05</span>
+    <h2>有效期、更新与系统要求</h2>
+    <ul class="plain">
+      <li>免费 Apple ID 签名的应用有效期为 7 天，到期前在 AltStore / SideStore 中点击刷新即可重置有效期。</li>
+      <li>免费 Apple ID 同一时间最多激活 3 个自签应用（AltStore 或 SideStore 本身占 1 个名额，还可同时使用 2 个应用）。</li>
+      <li>付费开发者账号或 P12 证书签名的应用有效期最长为 1 年。</li>
+      <li>新版本发布后，订阅源会自动显示更新提示；请留意每个版本在商店卡片中标注的最低系统版本要求。</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="label">06</span>
     <h2>常见问题</h2>
     <dl class="faq">
-      <dt>打开时提示“不受信任的开发者”</dt>
-      <dd>完成第 4 步。</dd>
-      <dt>设置中找不到“开发者模式”</dt>
-      <dd>该选项在安装第一个自签名应用后才会出现。先完成第 3 步，再回到设置中查找。</dd>
-      <dt>应用此前正常，现在无法打开</dt>
-      <dd>签名已过期。重新执行第 3 步即可。</dd>
+      <dt>打开时提示「不受信任的开发者」</dt>
+      <dd>前往「设置 → 通用 → VPN 与设备管理」，选择对应 Apple ID 并点击「信任」。</dd>
+      <dt>设置中找不到「开发者模式」</dt>
+      <dd>该选项在安装第一个自签应用后才会出现。先完成一次安装，再回到「设置 → 隐私与安全性」查找。</dd>
+      <dt>在 App Store 中搜索不到 LocalDevVPN 或 StosVPN</dt>
+      <dd>这两个应用均已从 App Store 下架。可改用外区 Apple ID 下载 WireGuard 配合 SideStore，或直接改用无需 VPN 应用的 AltStore Classic。</dd>
+      <dt>点击安装后下载缓慢或中途中断</dt>
+      <dd>安装包托管于境外 CDN，若当前网络直连较慢，可切换网络环境后重试，或先点击上方「下载 IPA」下载到本地后在 AltStore / Sideloadly 中导入安装。</dd>
+      <dt>应用此前可以打开，现在闪退或提示不可用</dt>
+      <dd>自签有效期已过期。在 AltStore（需与电脑同 Wi-Fi）或 SideStore（需开启回环通道）中点击刷新，或使用 Sideloadly 重新安装即可。</dd>
       <dt>其他问题</dt>
-      <dd>可以在 <a class="ext" href="https://discord.gg/KGBaW8SwBF" target="_blank" rel="noopener">Discord</a> 或 <a class="ext" href="https://github.com/HachimiWorld/hachimi-world-client/discussions" target="_blank" rel="noopener">GitHub 讨论区</a> 提出。</dd>
+      <dd>可在 <a class="ext" href="https://discord.gg/KGBaW8SwBF" target="_blank" rel="noopener">Discord</a> 或 <a class="ext" href="https://github.com/HachimiWorld/hachimi-world-client/discussions" target="_blank" rel="noopener">GitHub 讨论区</a> 反馈。</dd>
     </dl>
   </section>
 </main>

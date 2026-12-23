@@ -6,6 +6,15 @@
 .guide h1 { margin: 20px 0 0; font-size: clamp(32px, 5vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
 .guide .lead { max-width: none; }
 .guide .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.guide .cta-sub {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin-top: 14px; font-size: 14px; color: var(--text-3);
+}
+.guide .cta-link {
+  display: inline-flex; align-items: center; gap: 6px; color: var(--text-2);
+  text-decoration: none; transition: color .15s;
+}
+.guide .cta-link:hover { color: var(--accent-ink); }
 .guide .cta-note { margin: 12px 0 0; font-size: 13px; color: var(--text-3); }
 
 .guide section { padding-top: 64px; }
@@ -42,10 +51,69 @@
 .faq dt:first-child { border-top: 0; padding-top: 0; }
 .faq dd { margin: 6px 0 18px; color: var(--text-2); font-size: 15px; }
 
+/* AltSource box & copy bar */
+.source-box {
+  margin-top: 24px; padding: 18px 20px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line); min-width: 0; max-width: 100%;
+}
+.source-box-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+}
+.source-box b { font-size: 15px; }
+.source-box-meta { font-size: 13px; color: var(--text-3); }
+.source-url {
+  margin-top: 10px; display: flex; align-items: center; gap: 10px;
+  padding: 10px 10px 10px 14px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--line);
+}
+.source-url code {
+  flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap;
+  font: 500 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--text); user-select: all;
+}
+.source-url button {
+  flex: 0 0 auto; padding: 6px 12px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  font: 600 13px/1 var(--font); cursor: pointer; transition: border-color .15s, color .15s;
+}
+.source-url button:hover { border-color: var(--accent); color: var(--accent-ink); }
+.source-url button.is-copied { border-color: var(--accent); color: var(--accent-ink); }
+
+/* Method comparison cards */
+.method-grid {
+  margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+.method-card {
+  padding: 18px 20px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line);
+}
+.method-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.method-card b { font-size: 16px; color: var(--text); }
+.method-badge {
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-ink); white-space: nowrap;
+}
+.method-badge.is-muted { background: var(--surface-2); color: var(--text-3); }
+.method-card p { margin: 8px 0 0; font-size: 14px; line-height: 1.55; }
+.method-card .method-meta { margin-top: 10px; font-size: 12px; color: var(--text-3); }
+
+/* Calm inline callout */
+.notice {
+  margin-top: 16px; padding: 14px 18px; border-radius: 12px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  font-size: 14px; color: var(--text-2); line-height: 1.6;
+}
+.notice b { color: var(--text); }
+
 @media (max-width: 640px) {
   .guide { padding-top: 28px; }
   .guide section { padding-top: 48px; }
   .guide .cta .btn { flex: 1 1 100%; }
+  .method-grid { grid-template-columns: 1fr; }
+  .source-url { flex-wrap: wrap; padding: 10px 12px; }
+  .source-url code { flex: 1 1 100%; white-space: normal; overflow-wrap: anywhere; }
+  .source-url button { width: 100%; padding: 9px 12px; }
   .steps li { padding: 18px 18px 18px 60px; }
   .steps li::before { left: 16px; top: 16px; width: 30px; height: 30px; font-size: 14px; }
 }

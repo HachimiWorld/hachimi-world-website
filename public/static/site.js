@@ -26,8 +26,8 @@
       macTitle: '首次打开',
       macText: '安装包未经 Apple 公证，首次打开时系统可能提示应用已损坏。将应用拖入“应用程序”文件夹后，在终端执行以下命令即可。',
       iosTitle: '安装方式',
-      iosText: '安装包未经签名，需用自己的 Apple ID 签名后安装。免费账号签名的应用有效期为 7 天，到期后重新签名即可。',
-      iosGuide: 'iOS 安装教程',
+      iosText: '支持通过 AltStore / SideStore 官方订阅源安装与自动检测更新，也可手动下载 IPA 使用 Sideloadly 签名。免费账号签名有效期为 7 天，到期后刷新即可。',
+      iosGuide: '前往订阅源与安装教程',
       iosGuideHref: '/ios/',
       notes: {
         windows: 'Windows 10 及以上 · MSI',
@@ -59,8 +59,8 @@
       macTitle: 'First launch',
       macText: 'The app is not notarized by Apple, so macOS may report it as damaged on first launch. After moving it to Applications, run this command in Terminal.',
       iosTitle: 'Installing',
-      iosText: 'The package is unsigned. Sign it with your own Apple ID to install it. Apps signed with a free Apple ID expire after 7 days; sign again to keep using it.',
-      iosGuide: 'iOS installation guide',
+      iosText: 'Install and check updates via the official AltStore / SideStore source feed, or sign the IPA manually with Sideloadly. Free Apple ID signatures last 7 days.',
+      iosGuide: 'Source feed & install guide',
       iosGuideHref: '/en/ios/',
       notes: {
         windows: 'Windows 10 or later · MSI',
