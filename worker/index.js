@@ -99,7 +99,7 @@ function emptyRewriter(state) {
   return new HTMLRewriter()
     .on('title', text(title))
     .on('meta[name="robots"]', attr('content', 'noindex'))
-    .on('meta[property="og:title"], meta[name="twitter:title"]', attr('content', title))
+    .on('meta[property="og:title"], meta[name="twitter:title"], meta[property="og:image:alt"]', attr('content', title))
     .on('[data-bind="jsonld"]', { element: el => el.remove() })
 }
 
@@ -108,22 +108,27 @@ function songRewriter(song) {
   const title = [song.title, song.uploader_name, '基米天堂'].filter(Boolean).join(' · ')
   const description = describe(song)
   const coverImage = song.cover_url || DEFAULT_IMAGE
-  const ogImage = shareImageUrl(coverImage)
+  const shareImage = shareImageUrl(coverImage)
+  const coverAlt = `${song.title} 封面`
+  const hasWebpSource = shareImage !== coverImage
   const lyrics = parseLyrics(song.lyrics)
 
   return new HTMLRewriter()
     .on('title', text(title))
     .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', attr('content', description))
     .on('meta[property="og:title"], meta[name="twitter:title"]', attr('content', title))
-    .on('meta[property="og:image"], meta[name="twitter:image"]', attr('content', ogImage))
+    .on('meta[property="og:image"], meta[name="twitter:image"]', attr('content', shareImage))
+    .on('meta[property="og:image:type"]', /\.jpe?g$/i.test(shareImage) ? attr('content', 'image/jpeg') : remove())
+    .on('meta[property="og:image:alt"]', attr('content', coverAlt))
     .on('meta[property="og:url"]', attr('content', canonical))
     .on('link[rel="canonical"]', attr('href', canonical))
-    .on('[data-bind="jsonld"]', html(JSON.stringify(jsonLd(song, canonical, description)).replace(/</g, '\\u003c')))
-    .on('[data-bind="backdrop"]', attr('src', coverImage))
+    .on('[data-bind="jsonld"]', html(JSON.stringify(jsonLd(song, canonical, title, description, song.cover_url ? shareImage : null, coverAlt)).replace(/</g, '\\u003c')))
+    .on('[data-bind="backdrop"]', attr('style', `--backdrop-image: url("${coverImage.replace(/["\\\r\n\f]/g, '')}")`))
+    .on('[data-bind="cover-webp"]', hasWebpSource ? attr('srcset', coverImage) : remove())
     .on('[data-bind="cover"]', {
       element(el) {
-        el.setAttribute('src', coverImage)
-        el.setAttribute('alt', `${song.title} 封面`)
+        el.setAttribute('src', shareImage)
+        el.setAttribute('alt', coverAlt)
       },
     })
     .on('[data-bind="jmid"]', text(song.display_id))
@@ -240,26 +245,57 @@ function describe(song) {
   return full.length > 160 ? full.slice(0, 159) + '…' : full
 }
 
-function jsonLd(song, canonical, description) {
+function jsonLd(song, canonical, title, description, shareImage, coverAlt) {
   const original = (song.origin_infos || []).find(o => o.origin_type === 0)
   const minutes = Math.floor((song.duration_seconds || 0) / 60)
   const seconds = (song.duration_seconds || 0) % 60
-  return {
-    '@context': 'https://schema.org',
+  const imageId = shareImage ? `${canonical}#primaryimage` : null
+  const webSite = { '@type': 'WebSite', name: '基米天堂', url: SITE }
+
+  const webPage = {
+    '@type': 'WebPage',
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: 'zh-CN',
+    primaryImageOfPage: imageId ? { '@id': imageId } : undefined,
+    thumbnailUrl: shareImage || undefined,
+    mainEntity: { '@id': canonical },
+    isPartOf: webSite,
+  }
+
+  const graph = [webPage]
+  if (imageId) {
+    graph.push({
+      '@type': 'ImageObject',
+      '@id': imageId,
+      url: shareImage,
+      contentUrl: shareImage,
+      caption: coverAlt,
+    })
+  }
+  graph.push({
     '@type': 'MusicRecording',
     '@id': canonical,
     url: canonical,
     name: song.title,
     alternateName: song.subtitle || undefined,
     description,
-    image: song.cover_url ? shareImageUrl(song.cover_url) : undefined,
+    image: imageId ? { '@id': imageId } : undefined,
+    thumbnailUrl: shareImage || undefined,
     duration: song.duration_seconds ? `PT${minutes}M${seconds}S` : undefined,
     datePublished: song.release_time || undefined,
     genre: song.tags?.length ? song.tags.map(t => t.name) : undefined,
     byArtist: song.uploader_name ? { '@type': 'Person', name: song.uploader_name } : undefined,
     recordingOf: original ? { '@type': 'MusicComposition', name: original.title || undefined, composer: original.artist ? { '@type': 'Person', name: original.artist } : undefined } : undefined,
     interactionStatistic: { '@type': 'InteractionCounter', interactionType: 'https://schema.org/ListenAction', userInteractionCount: song.play_count ?? 0 },
-    isPartOf: { '@type': 'WebSite', name: '基米天堂', url: SITE },
+    isPartOf: webSite,
+  })
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
   }
 }
 

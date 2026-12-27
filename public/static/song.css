@@ -4,12 +4,13 @@
 
 /* A blurred copy of the cover tints the top of each song page. */
 .song-backdrop { position: absolute; inset: 0 0 auto; z-index: -1; height: 640px; overflow: hidden; pointer-events: none; }
-.song-backdrop img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); filter: blur(80px) saturate(1.4); opacity: .38; }
-[data-theme="dark"] .song-backdrop img { opacity: .26; }
+.song-backdrop::before { content: ""; position: absolute; inset: 0; background-image: var(--backdrop-image); background-position: center; background-size: cover; background-repeat: no-repeat; transform: scale(1.3); filter: blur(80px) saturate(1.4); opacity: .38; }
+[data-theme="dark"] .song-backdrop::before { opacity: .26; }
 .song-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 20%, var(--bg)); }
 
 /* ---------- hero ---------- */
 .song-hero { position: relative; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 56px; align-items: start; padding-top: 56px; }
+.song-cover picture { display: block; }
 .song-cover img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20px; background: var(--surface-2); box-shadow: var(--shadow-lg); }
 .song-title { margin: 14px 0 0; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .song-subtitle { margin: 10px 0 0; font-size: 17px; color: var(--text-2); }
