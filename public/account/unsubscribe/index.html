@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!--
+  Opened from the unsubscribe link in community activity or highlight emails:
+  /account/unsubscribe/?token=<token> (or via 302 redirect from GET /api/email/unsubscribe).
+  Reads preferences via GET /email/preferences_by_token (read-only on page load so link scanners
+  cannot accidentally unsubscribe users) and mutates only on explicit user click via POST /email/update_preferences_by_token.
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>基米天堂 · 邮件通知管理</title>
+  <meta name="robots" content="noindex,nofollow">
+  <!-- Prevent leaking the signed token via Referer headers -->
+  <meta name="referrer" content="no-referrer">
+
+  <script>
+    (function () {
+      var t = null
+      try { t = localStorage.getItem('theme') } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      document.documentElement.setAttribute('data-theme', t)
+    })()
+  </script>
+
+  <meta name="theme-color" id="theme-meta" content="#FBF8F3">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/site.css">
+  <link rel="stylesheet" href="/static/account.css">
+  <script src="/static/base.js" defer></script>
+  <script src="/static/unsubscribe.js" defer></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="基米天堂">
+      <img class="only-light" src="/static/logo-light.svg" alt="基米天堂">
+      <img class="only-dark" src="/static/logo-dark.svg" alt="基米天堂">
+    </a>
+    <div class="nav-right">
+      <button class="icon-btn" id="theme-toggle" aria-label="切换亮色/暗色">
+        <i class="fas fa-moon only-light"></i><i class="fas fa-sun only-dark"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap account">
+  <section class="account-card" data-state="loading">
+    <span class="label" data-i18n="label">邮件通知</span>
+    <h1 class="account-title" data-i18n="loadingTitle">正在读取通知设置</h1>
+    <p class="account-text" data-i18n="loadingText">请稍候……</p>
+  </section>
+
+  <section class="account-card" data-state="ready" hidden>
+    <span class="label" data-i18n="label">邮件通知</span>
+    <h1 class="account-title" id="scope-title" data-i18n="title">邮件通知管理</h1>
+    <p class="account-text" id="scope-intro" data-i18n="intro">你可以一键退订本次邮件所属的通知类别，也可以单独调整各类邮件开关。</p>
+
+    <div class="account-status" id="status-banner" hidden></div>
+
+    <button class="btn btn-accent account-submit" id="primary-action" type="button"></button>
+
+    <hr class="pref-divider">
+    <p class="pref-section-label" data-i18n="allCategories">各类邮件开关</p>
+
+    <div class="pref-list">
+      <label class="pref-item" for="sw-comment">
+        <span class="pref-copy">
+          <span class="pref-title" data-i18n="catCommentTitle">评论</span>
+          <span class="pref-desc" data-i18n="catCommentDesc">有人评论你的作品、动态或文章</span>
+        </span>
+        <span class="pref-switch">
+          <input id="sw-comment" type="checkbox" data-category="comment">
+          <span class="pref-track"></span>
+        </span>
+      </label>
+
+      <label class="pref-item" for="sw-reply">
+        <span class="pref-copy">
+          <span class="pref-title" data-i18n="catReplyTitle">回复</span>
+          <span class="pref-desc" data-i18n="catReplyDesc">有人回复你的评论</span>
+        </span>
+        <span class="pref-switch">
+          <input id="sw-reply" type="checkbox" data-category="reply">
+          <span class="pref-track"></span>
+        </span>
+      </label>
+
+      <label class="pref-item" for="sw-mention">
+        <span class="pref-copy">
+          <span class="pref-title" data-i18n="catMentionTitle">@ 提及</span>
+          <span class="pref-desc" data-i18n="catMentionDesc">有人在评论或动态中提及你</span>
+        </span>
+        <span class="pref-switch">
+          <input id="sw-mention" type="checkbox" data-category="mention">
+          <span class="pref-track"></span>
+        </span>
+      </label>
+
+      <label class="pref-item" for="sw-like">
+        <span class="pref-copy">
+          <span class="pref-title" data-i18n="catLikeTitle">收到的赞</span>
+          <span class="pref-desc" data-i18n="catLikeDesc">你的作品获赞</span>
+        </span>
+        <span class="pref-switch">
+          <input id="sw-like" type="checkbox" data-category="like">
+          <span class="pref-track"></span>
+        </span>
+      </label>
+
+      <label class="pref-item" for="sw-follow">
+        <span class="pref-copy">
+          <span class="pref-title" data-i18n="catFollowTitle">新粉丝</span>
+          <span class="pref-desc" data-i18n="catFollowDesc">有新听众关注你</span>
+        </span>
+        <span class="pref-switch">
+          <input id="sw-follow" type="checkbox" data-category="follow">
+          <span class="pref-track"></span>
+        </span>
+      </label>
+
+      <label class="pref-item" for="sw-campaign">
+        <span class="pref-copy">
+          <span class="pref-title" data-i18n="catCampaignTitle">社区动态与精选邮件</span>
+          <span class="pref-desc" data-i18n="catCampaignDesc">重要功能更新与社区精选内容推荐</span>
+        </span>
+        <span class="pref-switch">
+          <input id="sw-campaign" type="checkbox" data-category="campaign">
+          <span class="pref-track"></span>
+        </span>
+      </label>
+    </div>
+
+    <p class="account-error" id="error" role="alert" hidden></p>
+    <p class="account-note" data-i18n="securityNote">验证码、邮箱更换等账号安全邮件及作品审核通知不受以上设置影响。</p>
+  </section>
+
+  <section class="account-card" data-state="load-error" hidden>
+    <span class="label" data-i18n="label">邮件通知</span>
+    <h1 class="account-title" data-i18n="loadErrTitle">暂时无法读取设置</h1>
+    <p class="account-text" data-i18n="loadErrText">网络连接异常或服务繁忙，请稍后重试。</p>
+    <button class="btn btn-accent account-submit" id="retry-btn" type="button" data-i18n="retry">重试</button>
+  </section>
+
+  <section class="account-card" data-state="invalid" hidden>
+    <span class="label" data-i18n="label">邮件通知</span>
+    <h1 class="account-title" data-i18n="invalidTitle">链接无效或已过期</h1>
+    <p class="account-text" data-i18n="invalidText">此退订链接无效或已超过有效期。你也可以登录基米天堂，在「设置 → 账户 → 通知管理」中调整邮件偏好。</p>
+    <a class="btn btn-accent account-submit" href="https://app.hachimi.world/#/settings/notifications" data-i18n="openSettings">前往网页版通知管理</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img class="only-light" src="/static/logo-light.svg" alt="基米天堂">
+    <img class="only-dark" src="/static/logo-dark.svg" alt="基米天堂">
+    <nav>
+      <a href="https://app.hachimi.world" data-i18n="web">网页版</a>
+      <a href="https://github.com/HachimiWorld" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://discord.gg/KGBaW8SwBF" target="_blank" rel="noopener">Discord</a>
+    </nav>
+    <small>© 2026 基米天堂 · AGPLv3 · 为爱发电</small>
+  </div>
+</footer>
+</body>
+</html>
