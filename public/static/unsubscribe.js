@@ -180,10 +180,14 @@
     renderControls()
 
     try {
+      const items = Object.entries(updates).map(([category, enabled]) => ({
+        category,
+        enabled: Boolean(enabled),
+      }))
       const resp = await fetch(`${API}/email/update_preferences_by_token`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, updates }),
+        body: JSON.stringify({ token, items }),
       })
       const body = await resp.json()
       if (body.ok && Array.isArray(body.data?.items)) {
